@@ -1,0 +1,293 @@
+/*
+  Estilo base em coluna única. Começamos pelo celular porque é o caso mais
+  restrito: se o layout funciona na tela pequena, ele cresce bem para o computador.
+*/
+
+* {
+  box-sizing: border-box; /* faz padding e borda não estourarem a largura do elemento */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f7fb;
+  color: #1d2733;
+}
+
+.app-header {
+  padding: 16px;
+  background: #1f5fa8;
+  color: #ffffff;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/* Em telas pequenas, cada seção ocupa a largura toda, uma embaixo da outra */
+.app-layout {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.search-area,
+.result-area,
+.forecast-area {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.search-form {
+  display: grid;
+  gap: 8px;
+}
+
+.search-form input {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #b8c4d2;
+  border-radius: 6px;
+}
+
+.search-form button {
+  padding: 10px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #1f5fa8;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.placeholder-text {
+  color: #5b6876; /* cinza para indicar que é texto de exemplo, não dado real */
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab {
+  flex: 1; /* as duas abas dividem a largura igualmente */
+  padding: 8px;
+  border: 1px solid #b8c4d2;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.forecast-panel {
+  margin-bottom: 12px;
+}
+
+/* Bloco de erro: borda vermelha e fundo claro para não parecer texto comum */
+.error-box {
+  border-left: 4px solid #c0392b;
+  background: #fdecea;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.error-box p {
+  margin: 0 0 8px;
+  color: #7a1f16;
+}
+
+.retry-button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #1f5fa8;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Caixa de avisos: cor de atenção (laranja), diferente do vermelho dos erros */
+.alert-box {
+  border-left: 4px solid #d68910;
+  background: #fef5e7;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.alert-box p {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  color: #7d5a06;
+}
+
+.alert-box ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.alert-dismiss {
+  padding: 6px 10px;
+  border: 1px solid #d68910;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* Controle de notificações: abaixo da busca, com a mensagem de estado logo abaixo do botão */
+.notify-area {
+  margin-top: 12px;
+}
+
+.notify-button {
+  padding: 8px 12px;
+  border: 1px solid #1f5fa8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f5fa8;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.notify-button:disabled {
+  border-color: #b8c4d2;
+  color: #5b6876;
+  cursor: not-allowed;
+}
+
+.notify-status {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #5b6876;
+}
+
+/* Histórico: formulário de datas e resultado, empilhados e com espaço suficiente para toque */
+.history-form,
+.history-result {
+  display: grid;
+  gap: 10px;
+}
+
+.history-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.95rem;
+}
+
+.history-form input {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #b8c4d2;
+  border-radius: 6px;
+}
+
+.history-result h3,
+.history-form h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.history-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #5b6876;
+}
+
+/* Ícones do tempo: pequenos nas linhas das abas e grandes no bloco de clima atual */
+.weather-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.weather-icon-large {
+  display: block;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+/* Esconde o painel da aba que não está selecionada */
+.hidden {
+  display: none;
+}
+
+/* Aba selecionada em destaque */
+.tab[aria-selected="true"] {
+  background: #1f5fa8;
+  color: #ffffff;
+}
+
+/* Lista das 24 horas: cada linha mostra a hora e os valores, quebrando a linha se faltar espaço */
+.hourly-list,
+.daily-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hourly-item,
+.daily-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e3e9f1;
+}
+
+.hourly-time,
+.daily-day {
+  font-weight: 600;
+  min-width: 48px;
+}
+
+/* Bloco do clima atual: título da cidade em destaque e valores logo abaixo */
+.current-weather h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.current-weather p {
+  margin: 4px 0;
+  font-size: 1.1rem;
+}
+
+/* Lista de homônimas: uma opção por linha, cada uma ocupando a largura toda */
+.city-list {
+  list-style: none; /* remove as bolinhas padrão da lista */
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.city-option {
+  width: 100%;
+  padding: 10px;
+  text-align: left; /* nomes de cidade ficam alinhados à esquerda, como texto comum */
+  border: 1px solid #b8c4d2;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.city-option:hover,
+.city-option:focus-visible {
+  border-color: #1f5fa8; /* destaque para mouse e teclado */
+}
+
+/*
+  Acima de 768px (tablet e computador), busca e resultado ficam lado a lado
+  no topo, e a previsão ocupa a largura toda embaixo. O valor 768px é o ponto
+  onde duas colunas de texto ainda cabem sem apertar.
+*/
+@media (min-width: 768px) {
+  .app-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .forecast-area {
+    grid-column: 1 / -1; /* ocupa as duas colunas */
+  }
+}

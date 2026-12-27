@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sem essa linha, o celular mostra a página miniaturizada, como se fosse um computador -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClimaView Hash</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>ClimaView Hash</h1>
+  </header>
+
+  <main class="app-layout">
+    <!-- Busca fica no topo, sempre visível, conforme o layout do PRD (seção 9.1) -->
+    <section class="search-area" aria-labelledby="search-title">
+      <h2 id="search-title">Buscar cidade</h2>
+      <!-- O envio do formulário é tratado pelo script.js, que impede o recarregamento da página -->
+      <form class="search-form" id="search-form">
+        <label for="city-input">Nome da cidade</label>
+        <input type="text" id="city-input" name="city" placeholder="Ex.: Bauru, Lisboa, Tóquio">
+        <button type="submit">Buscar</button>
+      </form>
+
+      <!-- Controle das notificações do navegador. Os textos são atualizados pelo script.js -->
+      <div class="notify-area">
+        <button type="button" id="notify-button" class="notify-button">Ativar notificações</button>
+        <p id="notify-status" class="notify-status"></p>
+      </div>
+    </section>
+
+    <section class="result-area" aria-labelledby="result-title">
+      <h2 id="result-title">Clima atual</h2>
+      <!-- Div em vez de p: a lista de cidades precisa de elementos dentro dela -->
+      <div id="result-content">
+        <p class="placeholder-text">Digite uma cidade para ver a previsão.</p>
+      </div>
+    </section>
+
+    <section class="forecast-area" aria-labelledby="forecast-title">
+      <h2 id="forecast-title">Previsão</h2>
+      <!-- As abas trocam o painel visível; a lógica de troca está no script.js -->
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true">Por hora</button>
+        <button class="tab" role="tab" aria-selected="false">7 dias</button>
+      </div>
+      <div class="forecast-panel" id="panel-hourly">
+        <p class="placeholder-text">Previsão por hora (24h) aparecerá aqui.</p>
+      </div>
+      <div class="forecast-panel" id="panel-daily">
+        <p class="placeholder-text">Previsão de 7 dias aparecerá aqui.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Script no fim do body: os elementos da página já existem quando ele roda -->
+  <script src="script.js"></script>
+</body>
+</html>
